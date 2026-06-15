@@ -1,0 +1,30 @@
+name: auto-sync
+
+on:
+  push:
+    branches:
+      - data
+
+  workflow_dispatch:
+    # 允许手动触发
+
+permissions:
+  contents: write
+
+jobs:
+  job-on-push:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      # Step 1: 检出当前仓库代码
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      # Step 2: 同步至 HuggingFace
+      - name: Sync Files to ModelScope & HuggingFace
+        env:
+          MS_TOKEN: ${{ secrets.MS_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          pip install modelscope huggingface_hub
+          python ./.github/upload.py --mstk $MS_TOKEN --hftk $HF_TOKEN
