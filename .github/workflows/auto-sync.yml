@@ -3,7 +3,7 @@ name: auto-sync
 on:
   push:
     branches:
-      - data
+      - main
 
   workflow_dispatch:
     # 允许手动触发
