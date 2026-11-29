@@ -1,6 +1,17 @@
 ---
 license: cc-by-nc-nd-4.0
 viewer: false
+task_categories:
+- text-to-speech
+language:
+- zh
+- en
+- ja
+- ko
+tags:
+- WutheringWaves
+- kuroGames
+pretty_name: Wuthering Waves Game Character Voice Dataset
 ---
 
 # Wuthering Waves Game Character Voice Dataset
@@ -30,13 +41,14 @@ ds = load_dataset(
     cache_dir="./__pycache__",  # The cache location of the dataset
     trust_remote_code=True,
 )
+
 for item in ds:
     print(item)
 ```
 
 ## Maintenance
 ```bash
-git clone git@hf.co:datasets/Genius-Society/wwTTS
+git clone -b main git@hf.co:datasets/Genius-Society/wwTTS
 cd wwTTS
 ```
 
