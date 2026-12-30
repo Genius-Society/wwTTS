@@ -17,6 +17,7 @@ jobs:
       # Step 1: 检出当前仓库代码
       - name: Checkout repository
         uses: actions/checkout@v5
+
       # Step 2: 同步至 ModelScope
       - name: Sync Files to ModelScope
         uses: worm-holes/sync-to-ms-action@main
@@ -25,6 +26,7 @@ jobs:
           repo: Genius-Society/wwTTS
           repo_type: dataset
           exclude: "README*md,LICENSE,requirements.txt,.git*"
+
       # Step 3: 同步至 HuggingFace
       - name: Sync Files to HuggingFace
         uses: worm-holes/sync-to-hf-action@main
